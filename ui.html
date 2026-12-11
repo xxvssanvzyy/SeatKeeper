@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>萨卡兹哨兵</title><link rel="icon" href="/icon-{{ICONV}}.png">
+<style>
+:root{font:13px/1.45 "Microsoft YaHei UI","Segoe UI",sans-serif;color:#242424;background:#f2f2f2;color-scheme:light;accent-color:#0067c0}
+*{box-sizing:border-box}body{margin:0;padding:10px;min-width:340px}button,input{font:inherit;color:inherit}button{background:#fff;border:1px solid #bdbdbd;border-radius:3px;padding:3px 12px;min-height:27px;cursor:pointer;white-space:nowrap}button:hover{background:#eaf2fa;border-color:#729fc8}button:disabled{opacity:.5;cursor:wait}button:focus-visible,input:focus-visible{outline:2px solid #0067c0;outline-offset:2px}input[type=text],input[type=number]{height:27px;padding:3px 7px;border:1px solid #bdbdbd;border-radius:2px;background:#fff;min-width:0}input[type=time]{height:27px;padding:2px 6px;border:1px solid #bdbdbd;border-radius:2px;background:#fff}input[type=checkbox],input[type=radio]{margin:0 6px 0 0;vertical-align:-2px;width:14px;height:14px}input[readonly]{background:#f8f8f8;color:#454545}label{cursor:pointer}.tabs{display:flex;align-items:end;padding-left:0}.tabs button{border-radius:0;background:#ebebeb;border-color:#d1d1d1;padding:4px 19px;position:relative;top:1px;min-height:29px}.tabs button+button{margin-left:-1px}.tabs button:first-child{border-top-left-radius:3px}.tabs button:last-of-type{border-top-right-radius:3px}.tabs button[aria-selected=true]{background:#fafafa;border-bottom-color:#fafafa;z-index:1}.version{margin-left:auto;font-size:11px;color:#888;padding:0 4px 5px}.box{border:1px solid #d1d1d1;background:#fafafa;padding:0 12px}.status{min-height:32px;display:flex;align-items:center;gap:7px;border-bottom:1px solid #e0e0e0}.dot{width:7px;height:7px;border-radius:50%;background:#888;flex-shrink:0}.status strong{font-weight:500;flex:1}.small{font-size:12px;color:#6d6d6d}.link{padding:0;border:0;background:none!important;color:#0067c0;min-height:22px}.pane{padding:8px 0 5px;min-height:251px}.pane[hidden]{display:none}fieldset{margin:0 0 7px;padding:6px 9px 7px;border:1px solid #d7d7d7;min-width:0}legend{padding:0 5px;color:#555}.row{display:flex;gap:7px;align-items:center;margin-bottom:5px}.row:last-child{margin-bottom:0}.field-label,.row>label:first-child{min-width:65px}.grow{flex:1;min-width:0}.phone{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.checks{display:flex;gap:23px;align-items:center;margin:5px 0}.numeric{width:62px}.split{display:flex;align-items:center;gap:7px;flex:1}.split+.split{margin-left:12px}.hint{font-size:12px;color:#777;margin:7px 0 0;line-height:1.6}.footer{display:flex;gap:6px;border-top:1px solid #ddd;padding:7px 0}.error{color:#b34032}.notice{font-size:12px;margin:7px 0 0;color:#a54725;overflow-wrap:anywhere}.notice:empty{display:none}.choice{display:block;padding:6px 0}.choice b{font-weight:500}.choice small{display:block;padding:3px 0 0 21px;color:#777;font-size:12px}.capability{background:#f3f3f3;border:1px solid #ddd;padding:8px 9px;margin-top:9px;font-size:12px;line-height:1.6}.capability p{margin:0 0 5px;overflow-wrap:anywhere}.caption{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}pre{margin:0;padding:8px;border:1px solid #d8d8d8;background:white;height:191px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.65 Consolas,"Microsoft YaHei UI",monospace}.result{font-size:12px;line-height:1.55;margin:0 0 7px;max-height:64px;overflow:auto;overflow-wrap:anywhere}.result:empty{display:none}.countdown{background:#fff4df;border-bottom:1px solid #e5d2aa;padding:7px 0;display:flex;align-items:center;gap:8px}.countdown[hidden]{display:none}.countdown span{flex:1}dialog{width:490px;max-width:calc(100% - 24px);max-height:calc(100% - 24px);padding:12px;border:1px solid #aaa;border-radius:4px;background:#fafafa;color:#222}dialog::backdrop{background:#0005}.dialog-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.device-list{height:165px;overflow:auto;border:1px solid #d3d3d3;background:#fff;margin:8px 0}.device{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #eee;border-radius:0;padding:7px 9px}.device[aria-pressed=true]{background:#e5f0fa;box-shadow:inset 3px 0 #0067c0}.device small{display:block;color:#777;margin-top:1px;font-size:11px}.manual{display:grid;grid-template-columns:1fr 1fr;gap:7px}.dialog-foot{display:flex;justify-content:flex-end;gap:7px;margin-top:10px}.scan-note{font-size:12px;color:#777;margin:4px 0}.offline .dot{background:#a84d3c!important}@media(max-width:430px){body{padding:7px}.box{padding:0 9px}.split+.split{margin-left:0}.split{gap:3px}.numeric{width:52px}.tabs button{padding:4px 13px}.checks{gap:12px}.footer button{padding:3px 8px}}
+.pair-stage{display:grid;place-items:center;width:min(100%,240px);aspect-ratio:1;margin:9px auto;border-radius:8px;background:#f0f3f6;overflow:hidden}
+.pair-image{display:block;width:100%;height:auto;image-rendering:pixelated}.pair-image[hidden]{display:none}
+#qrStatus{min-height:1.6em}
+.pair-interface{max-width:100%;font:inherit}.pair-prompt{padding:8px;background:#fff4df}.pair-prompt p{margin:0 0 7px}.log-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}.picker-actions{display:flex;justify-content:space-between;gap:6px;margin-top:10px}
+html{scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+html{overflow-x:hidden}
+html[data-panel-resizing]{overflow:hidden}
+body{min-width:0}
+.pane{min-height:0}
+#general .status{margin-top:-8px}
+#general .network-device{margin-top:8px}
+.network-name{max-width:42%;margin-left:auto;text-align:right;color:#555}
+.primary-action{min-height:31px;padding:4px 12px;border:1px solid #0067c0;border-radius:6px;color:white;background:#0067c0;font-weight:600}
+.primary-action:hover{background:#005ba9;border-color:#005ba9}
+.secondary-action,.close-dialog{min-height:31px;border-radius:6px;border-color:#d4dae0}
+dialog{padding:15px;border-radius:10px;border-color:#c8cfd6;box-shadow:0 12px 28px #18253625}
+dialog::backdrop{background:#1725364a;transition:background-color 130ms ease-out}
+dialog[data-panel-opening]{visibility:hidden}
+dialog[data-panel-opening]::backdrop{background:transparent}
+dialog[data-panel-enter]{animation:dialog-enter 130ms ease-out}
+@keyframes dialog-enter{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){dialog[data-panel-enter]{animation:none}dialog::backdrop{transition:none}}
+.dialog-head strong{font-size:15px;font-weight:650}
+.close-dialog{min-width:31px;padding:0;color:#425368;background:transparent}
+.schedule-section{border-radius:8px;padding-bottom:9px}
+.schedule-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:1px 0 6px}
+.schedule-list{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.schedule-row{display:flex;align-items:center;gap:6px;border:1px solid #dbe2e9;border-radius:7px;background:#f5f7fa;min-width:0;padding-right:8px}
+.schedule-row:hover{border-color:#b9cce1;background:#f0f5fb}
+.schedule-open{display:grid;grid-template-columns:4.6rem minmax(0,1fr) auto;align-items:center;gap:7px;flex:1;min-width:0;padding:6px 2px 6px 9px;min-height:43px;background:none;border:0;text-align:left;white-space:normal}
+.schedule-open:hover{background:transparent}
+.schedule-clock{font-variant-numeric:tabular-nums;font-size:18px;font-weight:650;line-height:1.05;letter-spacing:-.02em;color:#203650}
+.schedule-details{min-width:0;display:grid;gap:1px}
+.schedule-details strong{font-size:12px;font-weight:600;overflow-wrap:anywhere}
+.schedule-details small{font-size:11px;color:#536478;overflow-wrap:anywhere}
+.schedule-chevron{color:#64778b;font-size:17px;font-weight:400}
+.schedule-row[data-disabled] .schedule-clock{color:#627286}
+.schedule-toggle{appearance:none;position:relative;width:29px!important;height:17px!important;margin:0!important;flex:none;border:1px solid #8795a5;border-radius:12px;background:#e8ecf1;cursor:pointer}
+.schedule-toggle::after{content:'';position:absolute;width:11px;height:11px;top:2px;left:2px;border-radius:50%;background:#5c6f83;transition:transform 130ms ease}
+.schedule-toggle:checked{background:#0067c0;border-color:#0067c0}
+.schedule-toggle:checked::after{background:white;transform:translateX(12px)}
+.schedule-empty{margin:0;padding:9px 8px;color:#56677b;background:#f2f5f8;border-radius:6px;font-size:12px}
+#scheduleDialog{width:450px}
+.schedule-editor{display:grid;gap:10px;min-width:0}
+.schedule-field{min-width:0;margin:0;padding:0;border:0}
+.schedule-field legend,.schedule-field>label{padding:0;display:block;margin:0 0 4px;color:#46566a;font-size:12px;font-weight:650}
+.schedule-time-row{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:7px 9px;background:#f0f5fa;border-radius:7px}
+.schedule-time-row label{color:#324960;font-weight:650}
+#schTime,#schDate{min-height:32px;padding:3px 7px;border:1px solid #c2cedb;border-radius:6px;background:#fff;font:inherit;color:#172c44}
+#schTime{font-size:17px;font-variant-numeric:tabular-nums}
+.schedule-segments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:3px;border-radius:7px;background:#eef2f6}
+.schedule-pick{position:relative;display:block;min-width:0;cursor:pointer}
+.schedule-pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0}
+.schedule-pick span{pointer-events:none;display:grid;place-items:center;min-height:28px;padding:2px 4px;border:1px solid transparent;border-radius:5px;text-align:center;color:#41546a;font-size:12px}
+.schedule-pick input:checked+span{color:#005ba9;background:#fff;border-color:#c5d9ec;font-weight:650}
+.schedule-pick input:focus-visible+span{outline:2px solid #0067c0;outline-offset:1px}
+.schedule-pick:hover span{background:#f8fbff}
+.schedule-pick input:disabled+span{opacity:.55}
+.schedule-weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.schedule-weekdays .schedule-pick span{background:#f1f4f7}
+.schedule-weekdays .schedule-pick input:checked+span{background:#e8f2ff}
+.weekday-shortcuts{display:flex;justify-content:flex-end;gap:6px;margin-top:3px}
+.schedule-delete{margin-right:auto;color:#a83a32}
+.schedule-empty[hidden],.schedule-field[hidden]{display:none}
+@media(max-width:400px){.schedule-open{grid-template-columns:3.5rem minmax(0,1fr) auto;gap:4px}.schedule-clock{font-size:16px}.schedule-row{padding-right:5px}.schedule-weekdays{gap:2px}}
+.drawer-content{display:flow-root}
+#drawer.switching .drawer-content{visibility:hidden}
+</style></head><body>
+<nav class="tabs" role="tablist" aria-label="设置分类">
+<button role="tab" id="tab-general" aria-controls="general" aria-selected="true" data-tab="general">常规</button><button role="tab" id="tab-lock" aria-controls="lock" aria-selected="false" tabindex="-1" data-tab="lock">锁定方式</button><button role="tab" id="tab-log" aria-controls="log" aria-selected="false" tabindex="-1" data-tab="log">日志与关于</button><span class="version" id="version">v1.10</span></nav>
+<main class="box" id="drawer"><div class="drawer-content" id="drawerContent">
+<section id="general" class="pane" role="tabpanel" aria-labelledby="tab-general">
+<div class="status" aria-live="polite"><i class="dot" id="dot"></i><strong id="status">正在连接…</strong><button class="link" id="pause" disabled>暂停离座保护</button></div>
+<div class="countdown" id="countdown" hidden><span id="countdownText"></span><button id="cancel">取消锁定</button></div><div class="countdown" id="pairPending" hidden><span id="pairPendingText"></span><button id="pairYes">允许</button><button id="pairNo">拒绝</button></div><div id="problem" class="notice" role="status"></div>
+<fieldset class="network-device"><legend>设备与网络</legend><div class="row"><span class="field-label">绑定手机</span><span id="phone" class="grow phone">未绑定</span><span id="networkName" class="phone network-name" aria-label="当前连接网络"></span></div><div class="row"><button id="scanQr">扫码绑定</button><button id="devices">手动绑定</button></div></fieldset>
+<fieldset><legend>离开判定</legend><div class="row"><div class="split"><label for="away">失联时长</label><input class="numeric" id="away" type="number" min="5" max="3600" value="30"><span>秒</span></div><div class="split"><label for="delay">锁前倒计时</label><input class="numeric" id="delay" type="number" min="0" max="60" value="5"><span>秒</span></div></div></fieldset>
+<div class="checks"><label><input type="checkbox" id="startup">开机启动</label><label><input type="checkbox" id="muted">静音</label></div><p class="hint">锁定方式：<span id="strategySummary">锁定微信</span> · <button class="link" id="changeStrategy">切换</button><br>关闭面板后继续保护；手机回来后不会自动解锁。</p></section>
+<section id="lock" class="pane" role="tabpanel" aria-labelledby="tab-lock" hidden>
+<fieldset><legend>离座锁定</legend><label class="choice"><input type="radio" name="strategy" value="compatible" checked><b>锁定微信</b><small>操作微信原生菜单，确认锁定后收回托盘。</small></label><label class="choice"><input type="radio" name="strategy" value="desktop"><b>锁定电脑桌面</b><small>使用 Windows 自带锁屏，解锁需使用 Windows 登录方式。</small></label></fieldset>
+<fieldset class="schedule-section"><legend>定时锁定</legend>
+<div class="schedule-toolbar"><span class="small" id="scheduleCount">0 / 10 条</span><button class="primary-action" id="addSchedule" disabled>添加计划</button></div>
+<ul class="schedule-list" id="scheduleList" aria-label="定时锁定计划"></ul>
+<p class="schedule-empty" id="scheduleEmpty">添加计划后，可在指定时间锁定微信或电脑。</p>
+<p class="hint">按电脑时间执行，暂停离座保护时仍会生效。</p></fieldset>
+<div class="capability"><p id="capability">第一项只锁微信；第二项锁定整个 Windows 桌面。</p><button id="check">检测当前方式</button><span class="small"> 仅检测，不执行锁定</span></div><p class="hint">手机返回后不会自动解锁。</p>
+<footer class="footer"><button id="test" title="会实际锁定所选目标">测试锁定</button></footer></section>
+<section id="log" class="pane" role="tabpanel" aria-labelledby="tab-log" hidden><div class="caption"><span class="small">最近事件</span><button class="link" id="copyLog">复制日志</button></div><pre id="logbox">暂无日志</pre><p class="hint">最近确认锁定：<span id="lastLock">从未</span></p><div class="log-controls"><label><input type="checkbox" id="autoClean">自动清理旧日志和临时文件</label><button id="cleanNow">立即清理</button></div></section>
+<p class="result" id="result" role="status"></p></div></main>
+<dialog id="scheduleDialog" aria-labelledby="scheduleTitle">
+<form id="scheduleForm">
+<div class="dialog-head"><strong id="scheduleTitle">添加定时锁定</strong><button class="close-dialog" type="button" id="closeSchedule" aria-label="关闭定时锁定">×</button></div>
+<div class="schedule-editor">
+<div class="schedule-time-row"><label for="schTime">锁定时间</label><input id="schTime" type="time" required autofocus></div>
+<fieldset class="schedule-field" id="schStrategy"><legend>锁定目标</legend><div class="schedule-segments">
+<label class="schedule-pick"><input type="radio" name="schedule-target" value="compatible" checked><span>微信</span></label>
+<label class="schedule-pick"><input type="radio" name="schedule-target" value="desktop"><span>电脑桌面</span></label>
+<label class="schedule-pick"><input type="radio" name="schedule-target" value="current"><span>跟随离座设置</span></label>
+</div></fieldset>
+<fieldset class="schedule-field" id="schRepeat"><legend>重复方式</legend><div class="schedule-segments">
+<label class="schedule-pick"><input type="radio" name="schedule-repeat" value="once"><span>仅一次</span></label>
+<label class="schedule-pick"><input type="radio" name="schedule-repeat" value="daily" checked><span>每天</span></label>
+<label class="schedule-pick"><input type="radio" name="schedule-repeat" value="weekly"><span>指定星期</span></label>
+</div></fieldset>
+<div class="schedule-field" id="schDateOptions" hidden>
+<label for="schDate">执行日期</label><input id="schDate" type="date" aria-describedby="schDateHint">
+<p id="schDateHint" class="hint">留空时，在下一次到达设定时间时执行。</p></div>
+<fieldset class="schedule-field" id="schDays" hidden><legend>执行日期</legend>
+<div class="schedule-weekdays">
+<label class="schedule-pick"><input type="checkbox" name="weekday" value="1" aria-label="周一"><span aria-hidden="true">一</span></label>
+<label class="schedule-pick"><input type="checkbox" name="weekday" value="2" aria-label="周二"><span aria-hidden="true">二</span></label>
+<label class="schedule-pick"><input type="checkbox" name="weekday" value="3" aria-label="周三"><span aria-hidden="true">三</span></label>
+<label class="schedule-pick"><input type="checkbox" name="weekday" value="4" aria-label="周四"><span aria-hidden="true">四</span></label>
+<label class="schedule-pick"><input type="checkbox" name="weekday" value="5" aria-label="周五"><span aria-hidden="true">五</span></label>
+<label class="schedule-pick"><input type="checkbox" name="weekday" value="6" aria-label="周六"><span aria-hidden="true">六</span></label>
+<label class="schedule-pick"><input type="checkbox" name="weekday" value="7" aria-label="周日"><span aria-hidden="true">日</span></label>
+</div><div class="weekday-shortcuts"><button class="link" type="button" id="schWorkdays">周一至周五</button></div></fieldset>
+</div>
+<p id="scheduleError" class="notice" role="status"></p>
+<div class="dialog-foot"><button class="secondary-action schedule-delete" type="button" id="deleteSchedule" hidden>删除计划</button><button class="secondary-action" type="button" id="cancelSchedule">取消</button><button class="primary-action" type="submit" id="submitSchedule">保存计划</button></div>
+</form>
+</dialog>
+<dialog id="quietConfirm" aria-labelledby="quietTitle"><form method="dialog"><strong id="quietTitle">测试锁定</strong><p id="quietText"></p><div class="dialog-foot"><button value="ok">确定</button><button value="cancel" autofocus>取消</button></div></form></dialog>
+<dialog id="picker" aria-labelledby="pickerTitle"><div class="dialog-head"><strong id="pickerTitle">选择手机</strong><button id="pickerClose" aria-label="关闭选择手机">×</button></div><div class="caption"><span class="small">选择设备，或直接填写手机 IP</span><button id="rescan">重新扫描</button></div><div id="deviceList" class="device-list"></div><p class="scan-note" id="scanNote"></p><div class="manual"><input type="text" id="deviceName" placeholder="手机名称" aria-label="手机名称"><input type="text" id="deviceIp" placeholder="192.168.1.10" aria-label="手机 IP"></div><p class="notice" id="deviceError"></p><div class="picker-actions"><button id="clearPhone">清除绑定记录…</button><button id="bind">绑定手机</button></div></dialog>
+<dialog id="qrDialog" aria-labelledby="qrTitle">
+<div class="dialog-head"><strong id="qrTitle">扫码绑定手机</strong><button id="qrClose" aria-label="关闭扫码绑定">×</button></div>
+<p class="hint">请让手机和电脑连接同一局域网，再用微信扫一扫。</p>
+<div class="row"><label for="qrInterface">电脑网卡</label><select id="qrInterface" class="pair-interface grow"></select></div>
+<div class="pair-stage"><img id="qrImage" class="pair-image" width="240" height="240" alt="绑定手机二维码" hidden></div>
+<p id="qrStatus" class="hint" role="status"></p>
+<div id="qrPrompt" class="pair-prompt" hidden><p id="qrPromptText"></p><button id="qrYes">允许</button> <button id="qrNo">拒绝</button></div>
+<div class="dialog-foot"><button id="qrRenew">重新生成</button></div>
+</dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let last=null,pending=0,polling=false,picked=null,deviceRows=[],lockedUi=false;
+const drawer=$('drawer'),drawerContent=$('drawerContent');
+const panelTabs=[...document.querySelectorAll('[data-tab]')];
+const nativeBridge=new URLSearchParams(location.search).get('native')==='1'?window.chrome?.webview:null;
+const dialogs=[...document.querySelectorAll('dialog')];
+let activeTab='general',selection=0;
+let fitTimer,fitRequest,fitSequence=0,fittedSize='',animateNextFit=false,openingId=0,fitWasModal=false;
+const states={INIT:['正在初始化…','#888'],PRESENT:['手机在线 · 监控中','#26824a'],VERIFYING:['正在复核手机连接…','#b7791f'],LEAVING:['手机失联 · 正在计时','#b7791f'],AWAY:['手机已离开','#b34032'],LOCKING:['正在锁定…','#b7791f'],LOCKED:['已完成锁定','#26824a'],FAILED:['锁定失败 · 请查看原因','#b34032'],PAUSED:['离座保护已暂停','#888'],NET_DOWN:['本机网络异常 · 已暂停判定','#b7791f'],WRONG_NET:['当前不在指定网络','#b7791f'],NO_PHONE:['尚未绑定手机','#888'],ERROR:['监控已停止 · 正在自动重启','#b34032']};
+async function api(path,body){const r=await fetch(path,{method:body===undefined?'GET':'POST',headers:{'Content-Type':'application/json'},keepalive:path==='/api/settings',body:body===undefined?undefined:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw Error(d.msg||'请求失败');return d}
+function message(s,bad=false){$('result').textContent=s;$('result').classList.toggle('error',bad)}
+function tab(name){
+    if(name===activeTab)return;
+    const current=++selection;
+    const moveFocus=$(activeTab).contains(document.activeElement);
+    clearTimeout(fitTimer);
+    animateNextFit=false;
+    if(nativeBridge){
+        document.documentElement.setAttribute('data-panel-resizing','');
+        drawer.classList.add('switching');
+        drawerContent.inert=true;
+    }
+    activeTab=name;
+    panelTabs.forEach(button=>{
+        const selected=button.dataset.tab===name;
+        button.setAttribute('aria-selected',selected);
+        button.tabIndex=selected?0:-1;
+        $(button.dataset.tab).hidden=!selected;
+        if(selected&&moveFocus)button.focus({preventScroll:true});
+    });
+    window.scrollTo(0,0);
+    if(!nativeBridge)return;
+    const height=panelHeight();
+    requestPanelFit(height,true).then(handled=>{
+        if(current!==selection)return;
+        document.documentElement.removeAttribute('data-panel-resizing');
+        drawer.classList.remove('switching');
+        drawerContent.inert=false;
+        if(handled&&panelHeight()!==height)queuePanelFit(0);
+    });
+}
+document.querySelectorAll('[data-tab]').forEach(b=>{b.onclick=()=>tab(b.dataset.tab);b.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){const all=[...document.querySelectorAll('[data-tab]')],i=(all.indexOf(b)+(e.key==='ArrowRight'?1:2))%3;tab(all[i].dataset.tab);all[i].focus();e.preventDefault()}}});$('pairYes').onclick=()=>busy($('pairYes'),async()=>{await api('/api/pair/confirm',{approve:true});refresh()});
+$('pairNo').onclick=()=>busy($('pairNo'),async()=>{await api('/api/pair/confirm',{approve:false});$('pairPending').hidden=true;refresh()});
+$('changeStrategy').onclick=()=>tab('lock');
+function paintLeaving(){const s=last?.status;if(s?.phase!=='LEAVING'||!s.away_deadline)return;const left=Math.max(0,Math.ceil(s.away_deadline-Date.now()/1000));const text=left?'手机失联 · 正在计时（剩余 '+left+' 秒）':'手机失联 · 剩余 0 秒，正在确认';if(document.getElementById('status').textContent!==text)document.getElementById('status').textContent=text}setInterval(paintLeaving,200);
+function put(id,value,kind='value'){if(document.activeElement!==$(id))$(id)[kind]=value}
+function render(d,applySettings){
+    last=d;
+    const c=d.config,s=d.status,phase=states[s.phase]||states.INIT;
+    document.body.classList.remove('offline');
+    $('status').textContent=phase[0];
+    $('dot').style.background=phase[1];
+    $('pause').disabled=false;
+    $('pause').textContent=c.paused?'恢复离座保护':'暂停离座保护';
+    $('problem').textContent=s.error||(s.phase==='LEAVING'?`已失联 ${Math.floor(s.away||0)} 秒，阈值 ${c.away_seconds} 秒。`:'');
+    $('countdown').hidden=!(s.phase==='LOCKING'&&s.countdown>0);
+    $('countdownText').textContent=`${s.countdown} 秒后执行锁定`;
+    const request=d.pair_pending;
+    $('pairPending').hidden=!request;
+    if(request)$('pairPendingText').textContent=`手机 ${request.ip} 想替换已绑定的「${request.name}」，${request.seconds_left} 秒内有效`;
+    $('phone').textContent=c.phone_ip?`${c.phone_name||'我的手机'} · ${c.phone_ip}`:'未绑定';
+    if(!networkRead)showNetwork(c.current_ssid);
+    $('version').textContent='v'+(d.version||'1.10');
+    $('strategySummary').textContent=c.lock_strategy==='desktop'?'锁定电脑桌面':'锁定微信';
+    if(applySettings){
+        put('away',c.away_seconds);
+        put('delay',c.pre_lock_delay);
+        put('startup',!!d.startup,'checked');
+        put('muted',!!c.muted,'checked');
+        document.querySelectorAll('[name=strategy]').forEach(r=>r.checked=r.value===c.lock_strategy);
+    }
+    const check=s.background_check;
+    if(check){
+        $('capability').textContent=check.msg;
+        $('capability').classList.toggle('error',!check.ok);
+    }
+    const log=(d.log||[]).join('\n')||'暂无日志';
+    const logbox=$('logbox');
+    if(logbox.textContent!==log){
+        const atEnd=logbox.scrollHeight-logbox.scrollTop-logbox.clientHeight<35;
+        logbox.textContent=log;
+        if(atEnd)logbox.scrollTop=logbox.scrollHeight;
+    }
+    $('lastLock').textContent=s.last_lock?new Date(s.last_lock*1000).toLocaleString():'从未';
+}
+let networkRead=false;
+function showNetwork(ssid){
+    const network=$('networkName');
+    network.textContent=ssid||'未获取到网络名称';
+    network.title=network.textContent;
+}
+async function pollNetwork(){
+    if(!$('general').hidden){
+        try{
+            const network=await api('/api/current-network');
+            showNetwork(network.ssid);
+            networkRead=true;
+        }catch{networkRead=false;}
+    }
+    setTimeout(pollNetwork,6000);
+}
+async function refresh(){
+    if(polling)return;
+    polling=true;
+    const version=editRevision,wasClean=!pending,previousScheduleRevision=scheduleRevision;
+    try{
+        const data=await api('/api/panel-state');
+        const applySettings=wasClean && editRevision===version;
+        render(data,applySettings);
+        if(applySettings)put('autoClean',!!data.config.auto_clean,'checked');
+        if(!scheduleBusy&&previousScheduleRevision===scheduleRevision)renderSchedules(data.config.schedules||[]);
+        refreshPairing(data.pair_pending);
+    }catch(e){
+        document.body.classList.add('offline');
+        $('status').textContent='后台已断开';
+        $('problem').textContent='请重新启动萨卡兹哨兵。';
+        $('pause').disabled=true;
+    }finally{polling=false}
+}
+async function poll(){await refresh();setTimeout(poll,1500)}
+const editor=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+const changed={};
+let editRevision=0,saveTimer,activeSave;
+function save(patch){
+    Object.assign(changed,patch);
+    editRevision++;
+    pending=1;
+    clearTimeout(saveTimer);
+    saveTimer=setTimeout(flushSettings,250);
+}
+async function writeChanges(){
+    try{
+        while(Object.keys(changed).length){
+            const patch={...changed};
+            const result=await api('/api/settings',{...patch,editor,revision:editRevision});
+            if(!result.ok)throw Error(result.msg||'保存失败');
+            for(const [key,value] of Object.entries(patch)){
+                if(changed[key]===value)delete changed[key];
+            }
+        }
+        pending=0;
+        message('');
+        return true;
+    }catch(error){
+        message('设置保存失败：'+error.message,true);
+        saveTimer=setTimeout(flushSettings,3000);
+        return false;
+    }
+}
+function flushSettings(){
+    clearTimeout(saveTimer);
+    if(!activeSave)activeSave=writeChanges().finally(()=>{activeSave=null});
+    return activeSave;
+}
+window.addEventListener('pagehide',()=>{
+    if(Object.keys(changed).length)
+        api('/api/settings',{...changed,editor,revision:editRevision}).catch(()=>{});
+});
+function watchNumber(id,key,hint){
+    const input=$(id);
+    input.oninput=()=>{
+        if(input.value && input.checkValidity())save({[key]:Number(input.value)});
+    };
+    input.onchange=()=>{if(!input.value || !input.checkValidity())message(hint,true)};
+}
+watchNumber('away','away_seconds','失联时长请填 5–3600 秒。');
+watchNumber('delay','pre_lock_delay','倒计时请填 0–60 秒。');
+document.querySelectorAll('[name=strategy]').forEach(r=>r.onchange=()=>save({lock_strategy:r.value}));
+const MAX_SCHEDULES=10;
+const WEEKDAYS=['','周一','周二','周三','周四','周五','周六','周日'];
+const LOCK_TARGETS={compatible:'锁定微信',desktop:'锁定电脑桌面',current:'跟随离座设置'};
+const scheduleDayFormat=new Intl.DateTimeFormat('zh-CN',{month:'numeric',day:'numeric'});
+const scheduleTimeFormat=new Intl.DateTimeFormat('zh-CN',{hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const scheduleDialog=$('scheduleDialog');
+let scheduleRules=[],scheduleView='',editingScheduleId=null,scheduleBusy=false,scheduleRevision=0;
+
+function scheduleSummary(rule){
+    if(rule.repeat==='once')return '仅一次';
+    if(rule.repeat==='daily')return '每天';
+    if(rule.weekdays.join(',')==='1,2,3,4,5')return '周一至周五';
+    return rule.weekdays.map(day=>WEEKDAYS[day]).join('、');
+}
+
+function scheduleNextText(next){
+    const when=new Date(next*1000),today=new Date(),tomorrow=new Date(today);
+    tomorrow.setDate(today.getDate()+1);
+    const date=when.toDateString();
+    const day=date===today.toDateString()?'今天':date===tomorrow.toDateString()?'明天':scheduleDayFormat.format(when);
+    return `下次 ${day} ${scheduleTimeFormat.format(when)}`;
+}
+
+function renderSchedules(rules){
+    scheduleRules=rules;
+    $('scheduleCount').textContent=`${rules.length} / ${MAX_SCHEDULES} 条`;
+    $('addSchedule').disabled=scheduleBusy||rules.length>=MAX_SCHEDULES;
+    const view=JSON.stringify(rules);
+    if(view===scheduleView)return;
+    scheduleView=view;
+    const list=$('scheduleList');
+    list.replaceChildren();
+    $('scheduleEmpty').hidden=rules.length>0;
+    for(const rule of rules){
+        const row=document.createElement('li');
+        row.className='schedule-row';
+        row.toggleAttribute('data-disabled',!rule.enabled);
+        const enabled=document.createElement('input');
+        enabled.type='checkbox';
+        enabled.className='schedule-toggle';
+        enabled.setAttribute('role','switch');
+        enabled.checked=rule.enabled;
+        enabled.setAttribute('aria-label',`启用 ${rule.time} ${scheduleSummary(rule)}的定时锁定`);
+        enabled.onchange=async()=>{
+            const rows=scheduleRules.map(item=>item.id===rule.id?{...item,enabled:enabled.checked}:item);
+            await saveSchedules(rows);
+            enabled.checked=scheduleRules.find(item=>item.id===rule.id)?.enabled??false;
+        };
+        const edit=document.createElement('button');
+        edit.type='button';
+        edit.className='schedule-open';
+        edit.dataset.ruleId=rule.id;
+        const time=document.createElement('span');
+        time.className='schedule-clock';
+        time.textContent=rule.time;
+        const details=document.createElement('span');
+        details.className='schedule-details';
+        const title=document.createElement('strong');
+        title.textContent=`${LOCK_TARGETS[rule.strategy]} · ${scheduleSummary(rule)}`;
+        const next=document.createElement('small');
+        next.textContent=!rule.enabled?'已停用':rule.next?scheduleNextText(rule.next):'暂无下次执行时间';
+        details.append(title,next);
+        const chevron=document.createElement('span');
+        chevron.className='schedule-chevron';
+        chevron.textContent='›';
+        chevron.setAttribute('aria-hidden','true');
+        edit.append(time,details,chevron);
+        edit.setAttribute('aria-label',`编辑 ${rule.time} ${title.textContent}，${next.textContent}`);
+        edit.onclick=()=>{
+            const current=scheduleRules.find(item=>item.id===rule.id);
+            if(current)openSchedule(current);
+        };
+        row.append(edit,enabled);
+        list.append(row);
+    }
+}
+
+function showRepeatOptions(){
+    const recurrence=scheduleDialog.querySelector('[name=schedule-repeat]:checked').value;
+    $('schDays').hidden=recurrence!=='weekly';
+    $('schDateOptions').hidden=recurrence!=='once';
+    $('scheduleError').textContent='';
+}
+
+function openSchedule(rule){
+    if(scheduleBusy||(!rule&&scheduleRules.length>=MAX_SCHEDULES))return;
+    editingScheduleId=rule?.id||null;
+    $('scheduleTitle').textContent=rule?'编辑定时锁定':'添加定时锁定';
+    $('schTime').value=rule?.time||'12:00';
+    scheduleDialog.querySelectorAll('[name=schedule-target]').forEach(option=>
+        option.checked=option.value===(rule?.strategy||'compatible'));
+    scheduleDialog.querySelectorAll('[name=schedule-repeat]').forEach(option=>
+        option.checked=option.value===(rule?.repeat||'daily'));
+    $('schDate').value=rule?.date||'';
+    document.querySelectorAll('[name=weekday]').forEach(day=>day.checked=rule?.weekdays.includes(+day.value)||false);
+    $('deleteSchedule').hidden=!rule;
+    showRepeatOptions();
+    openPanelDialog(scheduleDialog);
+}
+
+async function saveSchedules(rules){
+    if(scheduleBusy)return false;
+    scheduleBusy=true;
+    scheduleRevision++;
+    const controls=document.querySelectorAll('#scheduleDialog button,#scheduleDialog input,#scheduleList input,#scheduleList button,#addSchedule');
+    const savingInDialog=scheduleDialog.open;
+    controls.forEach(control=>control.disabled=true);
+    if(savingInDialog){
+        $('scheduleForm').setAttribute('aria-busy','true');
+        $('submitSchedule').textContent='保存中…';
+    }
+    try{
+        const schedules=rules.map(({next,...rule})=>rule);
+        const result=await api('/api/settings',{schedules});
+        if(!result.ok)throw Error(result.msg||'保存失败');
+        renderSchedules(result.config.schedules);
+        if(!scheduleDialog.open)message('');
+        return true;
+    }catch(error){
+        if(scheduleDialog.open)$('scheduleError').textContent=error.message;
+        else message('定时锁定保存失败：'+error.message,true);
+        return false;
+    }finally{
+        scheduleBusy=false;
+        controls.forEach(control=>control.disabled=false);
+        if(savingInDialog){
+            $('scheduleForm').removeAttribute('aria-busy');
+            $('submitSchedule').textContent='保存计划';
+        }
+        $('addSchedule').disabled=scheduleRules.length>=MAX_SCHEDULES;
+    }
+}
+
+$('addSchedule').onclick=()=>openSchedule();
+$('schRepeat').onchange=showRepeatOptions;
+$('schDays').onchange=()=>{$('scheduleError').textContent='';};
+$('schWorkdays').onclick=()=>{
+    document.querySelectorAll('[name=weekday]').forEach(day=>day.checked=+day.value<=5);
+    $('scheduleError').textContent='';
+};
+$('closeSchedule').onclick=$('cancelSchedule').onclick=()=>scheduleDialog.close();
+scheduleDialog.addEventListener('cancel',event=>{if(scheduleBusy)event.preventDefault()});
+scheduleDialog.addEventListener('close',()=>{
+    const edited=[...$('scheduleList').querySelectorAll('button')].find(button=>button.dataset.ruleId===editingScheduleId);
+    if(edited)edited.focus({preventScroll:true});
+    else if(!$('addSchedule').disabled)$('addSchedule').focus({preventScroll:true});
+});
+$('deleteSchedule').onclick=async()=>{
+    if(await saveSchedules(scheduleRules.filter(rule=>rule.id!==editingScheduleId)))scheduleDialog.close();
+};
+$('scheduleForm').onsubmit=async event=>{
+    event.preventDefault();
+    const repeat=scheduleDialog.querySelector('[name=schedule-repeat]:checked').value;
+    const weekdays=repeat==='weekly'?[...document.querySelectorAll('[name=weekday]:checked')].map(day=>+day.value):[];
+    if(repeat==='weekly'&&!weekdays.length){
+        $('scheduleError').textContent='请至少选择一个执行日。';
+        $('schDays').querySelector('input').focus();
+        return;
+    }
+    const existing=scheduleRules.find(rule=>rule.id===editingScheduleId);
+    if(editingScheduleId&&!existing){
+        $('scheduleError').textContent='这条定时锁定已删除。';
+        return;
+    }
+    const rule={
+        id:existing?.id||Array.from(crypto.getRandomValues(new Uint8Array(12)),n=>n.toString(16).padStart(2,'0')).join(''),
+        enabled:existing?.enabled??true,
+        time:$('schTime').value,
+        strategy:scheduleDialog.querySelector('[name=schedule-target]:checked').value,
+        repeat,weekdays,date:repeat==='once'?$('schDate').value:''
+    };
+    const rows=existing?scheduleRules.map(item=>item.id===existing.id?rule:item):[...scheduleRules,rule];
+    if(await saveSchedules(rows))scheduleDialog.close();
+};
+
+async function busy(button,fn){button.disabled=true;try{await fn()}catch(e){message(e.message,true)}finally{button.disabled=false}}
+$('muted').onchange=()=>{save({muted:$('muted').checked});flushSettings()};
+$('startup').onchange=()=>save({startup:$('startup').checked});$('pause').onclick=()=>busy($('pause'),async()=>{await api('/api/pause',{paused:!last.config.paused});await refresh()});$('cancel').onclick=()=>busy($('cancel'),async()=>{await api('/api/cancel',{});message('已取消本次锁定');await refresh()});
+$('autoClean').onchange=()=>save({auto_clean:$('autoClean').checked});
+$('cleanNow').onclick=()=>busy($('cleanNow'),async()=>{
+    const result=await api('/api/maintenance/clean',{});
+    message(result.msg,!result.ok);
+    await refresh();
+});
+function confirmAction(title,text){
+    if(!$('muted').checked)return Promise.resolve(confirm(text));
+    const dialog=$('quietConfirm');
+    $('quietTitle').textContent=title;
+    $('quietText').textContent=text;
+    dialog.returnValue='cancel';
+    return new Promise(resolve=>{
+        dialog.addEventListener('close',()=>resolve(dialog.returnValue==='ok'),{once:true});
+        openPanelDialog(dialog);
+    });
+}
+async function lockTask(probe){
+    if(lockedUi)return;
+    lockedUi=true;
+    $('test').disabled=$('check').disabled=true;
+    try{
+        if(!await flushSettings())return;
+        const desktop=document.querySelector('[name=strategy]:checked').value==='desktop';
+        if(!probe && !await confirmAction('测试锁定',desktop?'将锁定整个 Windows 桌面，需要 Windows 登录解锁。继续吗？':'将锁定微信并收回托盘，需要手机确认解锁。继续吗？'))return;
+        message(probe?'正在检测当前方式…':'正在测试锁定…');
+        const r=await api(probe?'/api/lock-check':'/api/test',probe?{}:{dry:false});
+        message(r.msg||'操作完成',!r.ok);
+        await refresh();
+    }catch(e){message(e.message,true)}
+    finally{lockedUi=false;$('test').disabled=$('check').disabled=false}
+}
+$('test').onclick=()=>lockTask(false);$('check').onclick=()=>lockTask(true);$('copyLog').onclick=()=>busy($('copyLog'),async()=>{await navigator.clipboard.writeText((last?.log||[]).join('\n'));message('日志已复制')});
+function showDevices(rows){const list=$('deviceList');list.replaceChildren();if(!rows.length){list.textContent='未发现设备，可在下方手动填写 IP。';return}rows.forEach((d,i)=>{const b=document.createElement('button');b.className='device';b.setAttribute('aria-pressed','false');const title=document.createElement('span');title.textContent=d.custom||d.remembered||d.bt_name||d.name||'未命名设备';const meta=document.createElement('small');meta.textContent=[d.ip,d.mac,d.remembered?'曾绑定':'',d.missing?'本次未发现':''].filter(Boolean).join(' · ');b.append(title,meta);b.onclick=()=>{picked=i;list.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('deviceName').value=title.textContent==='未命名设备'?'':title.textContent;$('deviceIp').value=d.ip||''};list.append(b)})}
+async function scan(){await busy($('rescan'),async()=>{$('scanNote').textContent='正在扫描局域网…';$('deviceError').textContent='';try{const r=await api('/api/scan',{});deviceRows=r.devices||[];picked=null;showDevices(deviceRows);$('scanNote').textContent=`发现 ${deviceRows.length} 台设备；可修改名称后绑定。`}catch(e){$('scanNote').textContent='扫描失败，可手动填写 IP。';throw e}})}
+$('devices').onclick=()=>{
+    $('deviceName').value=last?.config.phone_name||'';
+    $('deviceIp').value=last?.config.phone_ip||'';
+    const scanning=scan();
+    openPanelDialog($('picker'));
+    return scanning;
+};
+$('pickerClose').onclick=()=>$('picker').close();$('rescan').onclick=scan;
+$('bind').onclick=()=>busy($('bind'),async()=>{const ip=$('deviceIp').value.trim(),name=$('deviceName').value.trim();if(!/^\d{1,3}(\.\d{1,3}){3}$/.test(ip)||ip.split('.').some(n=>+n>255)){$('deviceError').textContent='请输入有效的 IPv4 地址。';return}const d=picked===null?null:deviceRows[picked];const r=await api('/api/phone',{ip,name,mac:d?.ip===ip?d.mac||'':''});if(!r.ok){$('deviceError').textContent=r.msg||'绑定失败';return}$('picker').close();message('已绑定 '+(name||ip));await refresh()});
+$('clearPhone').onclick=()=>busy($('clearPhone'),async()=>{
+    if(!await confirmAction('清除绑定记录','将清除已绑定的手机、设备名称和绑定历史。确定清除吗？'))return;
+    const result=await api('/api/phone/clear',{confirm:'clear-phone-history'});
+    if(!result.ok){$('deviceError').textContent=result.msg||'清除绑定失败';return}
+    $('picker').close();
+    message('已清除手机绑定和历史记录');
+    await refresh();
+});
+
+const qrDialog=$('qrDialog');
+const qrImage=$('qrImage');
+const qrInterface=$('qrInterface');
+let pairBusy=false,pairPolling=false,pairRevision=0;
+let pairId=null;
+function showPairStatus(status,request){
+    const live=['waiting','confirm','binding'].includes(status.state);
+    qrImage.hidden=!live || !qrImage.hasAttribute('src');
+    const needsApproval=status.state==='confirm' && !!request && request.ip===status.ip;
+    $('qrPrompt').hidden=!needsApproval;
+    if(needsApproval){
+        $('qrPromptText').textContent=`手机 ${request.ip} 想替换已绑定的「${request.name}」，${request.seconds_left} 秒内有效。`;
+    }
+    if(live){
+        $('qrStatus').textContent=`二维码剩余 ${status.seconds} 秒。`;
+    }else if(status.state==='expired'){
+        $('qrStatus').textContent='二维码已失效，请点击重新生成。';
+    }
+}
+async function finishPairing({name,ip}){
+    pairId=null;
+    qrImage.removeAttribute('src');
+    qrDialog.close();
+    const phoneName=name||'我的手机';
+    $('phone').textContent=`${phoneName} · ${ip}`;
+    message(`扫码绑定成功，已绑定 ${phoneName}（${ip}）。`);
+    await refresh();
+}
+async function refreshPairing(request){
+    if(!qrDialog.open||!pairId||pairBusy||pairPolling)return;
+    pairPolling=true;
+    const revision=pairRevision;
+    try{
+        const status=await api('/api/pair/status');
+        if(!qrDialog.open||revision!==pairRevision)return;
+        if(status.pair_id!==pairId){
+            pairId=null;
+            showPairStatus({state:'expired'},null);
+        }else if(status.state==='bound'){
+            await finishPairing(status);
+        }else{
+            showPairStatus(status,request);
+        }
+    }catch(error){
+        if(qrDialog.open && revision===pairRevision)$('qrStatus').textContent=error.message;
+    }finally{pairPolling=false}
+}
+async function operatePairing(action){
+    if(pairBusy)return;
+    pairBusy=true;
+    pairRevision++;
+    const controls=['qrClose','qrInterface','qrRenew','qrYes','qrNo'].map($);
+    for(const control of controls)control.disabled=true;
+    try{await action()}
+    catch(error){
+        if(qrDialog.open)$('qrStatus').textContent=error.message;
+        else message(error.message,true);
+    }finally{
+        pairBusy=false;
+        for(const control of controls)control.disabled=false;
+        qrInterface.disabled=!qrInterface.options.length;
+    }
+}
+async function startPairing(){
+    pairId=null;
+    qrImage.hidden=true;
+    qrImage.removeAttribute('src');
+    $('qrPrompt').hidden=true;
+    $('qrStatus').textContent='正在生成二维码…';
+    if(!qrInterface.options.length){
+        const {interfaces}=await api('/api/pair/interfaces');
+        for(const {ip,name} of interfaces){
+            const option=document.createElement('option');
+            option.value=ip;
+            option.textContent=`${ip} · ${name}`;
+            qrInterface.append(option);
+        }
+    }
+    if(!qrInterface.value)throw Error('未找到可用局域网地址，请先连接 Wi-Fi 或网线。');
+    const result=await api('/api/pair/start',{ip:qrInterface.value});
+    if(!result.ok||!result.pair_id)throw Error(result.msg||'二维码生成失败');
+    pairId=result.pair_id;
+    qrImage.src='data:image/png;base64,'+result.qr_png;
+    showPairStatus(result,null);
+}
+$('scanQr').onclick=()=>{
+    qrInterface.replaceChildren();
+    const starting=operatePairing(startPairing);
+    openPanelDialog(qrDialog);
+    return starting;
+};
+$('qrRenew').onclick=qrInterface.onchange=()=>operatePairing(startPairing);
+function closePairing(){
+    return operatePairing(async()=>{
+        try{
+            if(pairId)await api('/api/pair/cancel',{pair_id:pairId});
+        }finally{
+            pairId=null;
+            qrDialog.close();
+        }
+    });
+}
+$('qrClose').onclick=closePairing;
+qrDialog.addEventListener('cancel',event=>{event.preventDefault();closePairing()});
+function confirmPairing(approve){
+    return operatePairing(async()=>{
+        if(!pairId)return;
+        const result=await api('/api/pair/confirm',{approve,pair_id:pairId});
+        if(!result.ok)throw Error(result.msg||'绑定请求已失效');
+        if(!approve){
+            await api('/api/pair/cancel',{pair_id:pairId});
+            pairId=null;
+            showPairStatus({state:'closed'},null);
+            $('qrStatus').textContent='已拒绝绑定。可重新生成二维码。';
+            await refresh();
+        }else if(result.bound){
+            await finishPairing(result);
+        }else{
+            throw Error('绑定尚未完成，请重新扫码。');
+        }
+    });
+}
+$('qrYes').onclick=()=>confirmPairing(true);
+$('qrNo').onclick=()=>confirmPairing(false);
+function panelHeight(){
+    let height=document.body.getBoundingClientRect().height;
+    for(const dialog of dialogs){
+        if(dialog.open)height=Math.max(height,dialog.scrollHeight+dialog.offsetHeight-dialog.clientHeight+24);
+    }
+    return Math.ceil(height);
+}
+async function openPanelDialog(dialog){
+    if(dialog.open)return;
+    dialog.removeAttribute('data-panel-enter');
+    if(!nativeBridge){
+        dialog.showModal();
+        dialog.setAttribute('data-panel-enter','');
+        return;
+    }
+    const opening=String(++openingId);
+    dialog.dataset.panelOpening=opening;
+    clearTimeout(fitTimer);
+    animateNextFit=false;
+    dialog.showModal();
+
+    const height=panelHeight();
+    const handled=await requestPanelFit(height,true);
+    if(!dialog.open||dialog.dataset.panelOpening!==opening)return;
+    if(handled&&panelHeight()>height+1)await requestPanelFit(panelHeight(),true);
+    if(!dialog.open||dialog.dataset.panelOpening!==opening)return;
+
+    delete dialog.dataset.panelOpening;
+    dialog.setAttribute('data-panel-enter','');
+    const focus=dialog.querySelector('[autofocus]:not(:disabled)')||dialog.querySelector('button:not(:disabled),input:not(:disabled)');
+    focus?.focus({preventScroll:true});
+}
+function settlePanelFit(ok){
+    const request=fitRequest;
+    if(!request)return;
+    fitRequest=null;
+    clearTimeout(request.timeout);
+    if(ok)fittedSize=request.size;
+    request.resolve(ok);
+}
+function requestPanelFit(height,animate=false){
+    if(!nativeBridge)return Promise.resolve(false);
+    const modal=dialogs.some(dialog=>dialog.open);
+    const size=`${height}:${devicePixelRatio}:${modal}`;
+    if(size===fitRequest?.size)return fitRequest.promise;
+    if(size===fittedSize&&!fitRequest)return Promise.resolve(true);
+    settlePanelFit(false);
+    fittedSize='';
+    const motion=animate||modal!==fitWasModal;
+    fitWasModal=modal;
+    const request={id:++fitSequence,size};
+    request.promise=new Promise(resolve=>{request.resolve=resolve;});
+    request.timeout=setTimeout(()=>settlePanelFit(false),650);
+    fitRequest=request;
+    try{nativeBridge.postMessage({type:'fit',id:request.id,height,animate:motion,scale:devicePixelRatio,modal});}
+    catch{settlePanelFit(false);}
+    return request.promise;
+}
+function queuePanelFit(delay=35,animate=false){
+    if(!nativeBridge||drawerContent.inert||dialogs.some(dialog=>dialog.open&&dialog.hasAttribute('data-panel-opening')))return;
+    animateNextFit||=animate;
+    clearTimeout(fitTimer);
+    fitTimer=setTimeout(()=>{
+        const animated=animateNextFit;
+        animateNextFit=false;
+        fitCurrentPanel(animated);
+    },delay);
+}
+async function fitCurrentPanel(animate=false){
+    const modal=dialogs.some(dialog=>dialog.open);
+    if(drawerContent.inert||(fitRequest&&!animate&&modal===fitWasModal))return;
+    const height=panelHeight();
+    const handled=await requestPanelFit(height,animate||modal);
+    if(handled&&panelHeight()!==height)queuePanelFit(0);
+}
+function startPanelSizing(){
+    if(!nativeBridge)return;
+    nativeBridge.addEventListener('message',event=>{
+        const message=event.data;
+        if(message?.type==='fit-done'&&fitRequest?.id===message.id)settlePanelFit(message.handled===true);
+    });
+    const observer=new ResizeObserver(()=>queuePanelFit());
+    observer.observe(drawerContent);
+    const visibility=new MutationObserver(()=>queuePanelFit());
+    visibility.observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden','open']});
+    for(const dialog of dialogs){
+        observer.observe(dialog);
+        for(const child of dialog.children)observer.observe(child);
+        dialog.addEventListener('close',()=>{
+            if(dialog.open)return;
+            delete dialog.dataset.panelOpening;
+            dialog.removeAttribute('data-panel-enter');
+            queuePanelFit(0,true);
+        });
+    }
+    window.addEventListener('resize',()=>queuePanelFit());
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)queuePanelFit();});
+    queuePanelFit(0);
+}
+
+startPanelSizing();
+pollNetwork();
+poll();
+</script></body></html>
